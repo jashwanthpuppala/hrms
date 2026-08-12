@@ -51,22 +51,15 @@ def seed_db():
         # 3. Seed Users & Employee Profiles
         # Admin User
         admin_user = db.query(User).filter(User.email == "admin@neuzenai.com").first()
-
-       if not admin_user:
-
-        admin_user = User(
-        email="admin@neuzenai.com",
-        hashed_password=get_password_hash("Admin@123"),
-        role_id=roles_dict["ADMIN"].id,
-        is_active=True
-         )
-        db.add(admin_user)
-        db.flush()
-        else:
-         admin_user.hashed_password = get_password_hash("Admin@123")
-         admin_user.role_id = roles_dict["ADMIN"].id
-         admin_user.is_active = True
-            
+        if not admin_user:
+            admin_user = User(
+                email="admin@neuzenai.com",
+                hashed_password=get_password_hash("Admin@123"),
+                role_id=roles_dict["ADMIN"].id,
+                is_active=True
+            )
+            db.add(admin_user)
+            db.flush()
             admin_emp = Employee(
                 user_id=admin_user.id,
                 employee_code="NZ-1001",
@@ -86,6 +79,32 @@ def seed_db():
             )
             db.add(admin_emp)
             db.flush()
+        else:
+            admin_user.hashed_password = get_password_hash("Admin@123")
+            admin_user.role_id = roles_dict["ADMIN"].id
+            admin_user.is_active = True
+            db.add(admin_user)
+            db.flush()
+            if not getattr(admin_user, "employee", None):
+                admin_emp = Employee(
+                    user_id=admin_user.id,
+                    employee_code="NZ-1001",
+                    first_name="Alexander",
+                    last_name="Vance",
+                    email="admin@neuzenai.com",
+                    phone="+1 (555) 019-2831",
+                    date_of_birth=datetime.date(1985, 4, 12),
+                    gender="Male",
+                    address="100 Innovation Way, Suite 500, San Francisco, CA",
+                    department_id=depts_dict["ENG"].id,
+                    designation="Chief Technology Officer & Admin",
+                    joining_date=datetime.date(2022, 1, 15),
+                    employment_type="Full-Time",
+                    salary=185000.00,
+                    status="Active"
+                )
+                db.add(admin_emp)
+                db.flush()
 
         # HR User
         hr_user = db.query(User).filter(User.email == "hr@neuzenai.com").first()
@@ -96,14 +115,9 @@ def seed_db():
                 role_id=roles_dict["HR"].id,
                 is_active=True
             )
-                db.add(hr_user)
-              db.flush()
-        else:
-          hr_user.hashed_password = get_password_hash("HRpass@123")
-         hr_user.role_id = roles_dict["HR"].id
-          hr_user.is_active = True
-
-                hr_emp = Employee(
+            db.add(hr_user)
+            db.flush()
+            hr_emp = Employee(
                 user_id=hr_user.id,
                 employee_code="NZ-1002",
                 first_name="Eleanor",
@@ -122,6 +136,32 @@ def seed_db():
             )
             db.add(hr_emp)
             db.flush()
+        else:
+            hr_user.hashed_password = get_password_hash("HRPass@123")
+            hr_user.role_id = roles_dict["HR"].id
+            hr_user.is_active = True
+            db.add(hr_user)
+            db.flush()
+            if not getattr(hr_user, "employee", None):
+                hr_emp = Employee(
+                    user_id=hr_user.id,
+                    employee_code="NZ-1002",
+                    first_name="Eleanor",
+                    last_name="Rigby",
+                    email="hr@neuzenai.com",
+                    phone="+1 (555) 014-9922",
+                    date_of_birth=datetime.date(1990, 8, 24),
+                    gender="Female",
+                    address="450 Corporate Blvd, San Jose, CA",
+                    department_id=depts_dict["HR"].id,
+                    designation="Head of Human Resources",
+                    joining_date=datetime.date(2022, 3, 1),
+                    employment_type="Full-Time",
+                    salary=125000.00,
+                    status="Active"
+                )
+                db.add(hr_emp)
+                db.flush()
 
         # Employee User
         emp_user = db.query(User).filter(User.email == "employee@neuzenai.com").first()
@@ -134,11 +174,6 @@ def seed_db():
             )
             db.add(emp_user)
             db.flush()
-         else:
-           emp_user.hashed_password = get_password_hash("EmpPass@123")
-          emp_user.role_id = roles_dict["EMPLOYEE"].id
-          emp_user.is_active = True
-
             emp_emp = Employee(
                 user_id=emp_user.id,
                 employee_code="NZ-1003",
@@ -153,12 +188,39 @@ def seed_db():
                 designation="Senior Full Stack Engineer",
                 joining_date=datetime.date(2023, 5, 10),
                 employment_type="Full-Time",
-                manager_id=admin_user.employee.id if admin_user.employee else None,
+                manager_id=(admin_user.employee.id if getattr(admin_user, "employee", None) else None),
                 salary=135000.00,
                 status="Active"
             )
             db.add(emp_emp)
             db.flush()
+        else:
+            emp_user.hashed_password = get_password_hash("EmpPass@123")
+            emp_user.role_id = roles_dict["EMPLOYEE"].id
+            emp_user.is_active = True
+            db.add(emp_user)
+            db.flush()
+            if not getattr(emp_user, "employee", None):
+                emp_emp = Employee(
+                    user_id=emp_user.id,
+                    employee_code="NZ-1003",
+                    first_name="Marcus",
+                    last_name="Chen",
+                    email="employee@neuzenai.com",
+                    phone="+1 (555) 018-7734",
+                    date_of_birth=datetime.date(1993, 11, 15),
+                    gender="Male",
+                    address="782 Technology Parkway, Austin, TX",
+                    department_id=depts_dict["ENG"].id,
+                    designation="Senior Full Stack Engineer",
+                    joining_date=datetime.date(2023, 5, 10),
+                    employment_type="Full-Time",
+                    manager_id=(admin_user.employee.id if getattr(admin_user, "employee", None) else None),
+                    salary=135000.00,
+                    status="Active"
+                )
+                db.add(emp_emp)
+                db.flush()
 
         # Additional Sample Employees
         additional_employees_data = [
