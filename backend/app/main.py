@@ -8,10 +8,11 @@ from app.routers import (
 )
 
 from app.db.database import engine, Base
-from app import models  # noqa
+from app.db.seed import seed_db
+from app import models # noqa
 
-# Ensure all database tables exist
-Base.metadata.create_all(bind=engine)
+# Initialize database and seed demo data
+seed_db()
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
