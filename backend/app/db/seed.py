@@ -51,15 +51,20 @@ def seed_db():
         # 3. Seed Users & Employee Profiles
         # Admin User
         admin_user = db.query(User).filter(User.email == "admin@neuzenai.com").first()
-        if not admin_user:
-            admin_user = User(
-                email="admin@neuzenai.com",
-                hashed_password=get_password_hash("Admin@123"),
-                role_id=roles_dict["ADMIN"].id,
-                is_active=True
-            )
-            db.add(admin_user)
-            db.flush()
+
+if not admin_user:
+    admin_user = User(
+        email="admin@neuzenai.com",
+        hashed_password=get_password_hash("Admin@123"),
+        role_id=roles_dict["ADMIN"].id,
+        is_active=True
+    )
+    db.add(admin_user)
+    db.flush()
+else:
+    admin_user.hashed_password = get_password_hash("Admin@123")
+    admin_user.role_id = roles_dict["ADMIN"].id
+    admin_user.is_active = True
             
             admin_emp = Employee(
                 user_id=admin_user.id,
@@ -90,10 +95,14 @@ def seed_db():
                 role_id=roles_dict["HR"].id,
                 is_active=True
             )
-            db.add(hr_user)
-            db.flush()
+                db.add(hr_user)
+    db.flush()
+else:
+    hr_user.hashed_password = get_password_hash("HRpass@123")
+    hr_user.role_id = roles_dict["HR"].id
+    hr_user.is_active = True
 
-            hr_emp = Employee(
+hr_emp = Employee(
                 user_id=hr_user.id,
                 employee_code="NZ-1002",
                 first_name="Eleanor",
@@ -124,6 +133,10 @@ def seed_db():
             )
             db.add(emp_user)
             db.flush()
+            else:
+    emp_user.hashed_password = get_password_hash("EmpPass@123")
+    emp_user.role_id = roles_dict["EMPLOYEE"].id
+    emp_user.is_active = True
 
             emp_emp = Employee(
                 user_id=emp_user.id,
